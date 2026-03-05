@@ -1,0 +1,33 @@
+1. Android build
+  - Download original android source code (Lollipop 5.0.1_r1) from http://source.android.com
+  - Untar opensource packages of H422F_L_Android.tar.gz into downloaded android source directory
+        a) tar xvzf H422F_L_Android.tar.gz
+  - And, merge the source into the android source code
+  - Run following commands to build android
+        a) source build/envsetup.sh
+        b) lunch my70ds_global_com-user
+        c) make -j4
+  - When you compile the android source code, you have to add google original prebuilt source (toolchain) into the android directory.
+  - After build, you can find output at out/target/product/generic
+
+2. Kernel build
+  - Uncompress using following command at the android directory
+        a) tar xvzf H422F_L_Kernel.tar.gz
+  - When you compile the kernel source code, you have to add google original prebuilt source (toolchain) into the android directory.
+  - Run following commands to build kernel
+        a) cd kernel
+        b) export ARCH=arm
+        c) export TARGET_PRODUCT=my70ds_global_com
+        d) export CROSS_COMPILE=../prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-  
+        e) export PATH=$PATH:./tools/lz4/
+        f) export C_INCLUDE_PATH=$C_INCLUDE_PATH:./drivers/misc/mediatek/power/mt6582/
+        g) make muse6582_y70_l_defconfig
+        h) make zImage -j4
+  - make zImage
+        * -j4     : The number, 4, is the number of multiple jobs to be invoked simultaneously. 
+        * lz4demo : More information can be found at "https://code.google.com/p/lz4/"
+  - After build, you can find the build image(zImage) at arch/arm/boot/
+
+3. On how to build chromium38_lge (vendor\lge\external\chromium38_lge\src),
+  please refer to README.txt at the folder mentioned above.
+
